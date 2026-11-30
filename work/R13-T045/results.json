@@ -1,0 +1,115 @@
+{
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+    "bats": "Bats 1.14.0",
+    "python": "3.9.6"
+  },
+  "bats": {
+    "command": "bats --tap /Users/ayushikantmani/git-extras-fresh/tests/git-gh-pages.bats",
+    "exit_status": 0,
+    "passed": [
+      "ok 1 gh-pages: success runs the git steps in order and creates index.html",
+      "ok 2 gh-pages: stops and never pushes when git checkout fails",
+      "ok 3 gh-pages: fails with command-not-found when git is missing from PATH",
+      "ok 4 gh-pages: positional arguments are ignored, names come from the prompts"
+    ],
+    "failed": []
+  },
+  "scenarios": [
+    {
+      "case": "success",
+      "args": [],
+      "stdin": "alice\nrepo1\n",
+      "stub_fail_on": "",
+      "git_stubbed": true,
+      "exit_status": 0,
+      "expected_status": 0,
+      "files_before": [],
+      "files_after": [
+        "index.html"
+      ],
+      "git_calls": [
+        "stash",
+        "checkout -b gh-pages",
+        "add .",
+        "commit -a -m Initial commit",
+        "remote add origin https://github.com/alice/repo1.git",
+        "push -u origin gh-pages"
+      ],
+      "expected_git_calls": [
+        "stash",
+        "checkout -b gh-pages",
+        "add .",
+        "commit -a -m Initial commit",
+        "remote add origin https://github.com/alice/repo1.git",
+        "push -u origin gh-pages"
+      ]
+    },
+    {
+      "case": "checkout-fails",
+      "args": [],
+      "stdin": "alice\nrepo1\n",
+      "stub_fail_on": "checkout",
+      "git_stubbed": true,
+      "exit_status": 1,
+      "expected_status": null,
+      "files_before": [],
+      "files_after": [],
+      "git_calls": [
+        "stash",
+        "checkout -b gh-pages"
+      ],
+      "expected_git_calls": [
+        "stash",
+        "checkout -b gh-pages"
+      ]
+    },
+    {
+      "case": "git-missing",
+      "args": [],
+      "stdin": "alice\nrepo1\n",
+      "stub_fail_on": "",
+      "git_stubbed": false,
+      "exit_status": 127,
+      "expected_status": 127,
+      "files_before": [],
+      "files_after": [],
+      "git_calls": [],
+      "expected_git_calls": []
+    },
+    {
+      "case": "args-ignored",
+      "args": [
+        "ignored-user",
+        "ignored-repo"
+      ],
+      "stdin": "alice\nrepo1\n",
+      "stub_fail_on": "",
+      "git_stubbed": true,
+      "exit_status": 0,
+      "expected_status": 0,
+      "files_before": [],
+      "files_after": [
+        "index.html"
+      ],
+      "git_calls": [
+        "stash",
+        "checkout -b gh-pages",
+        "add .",
+        "commit -a -m Initial commit",
+        "remote add origin https://github.com/alice/repo1.git",
+        "push -u origin gh-pages"
+      ],
+      "expected_git_calls": [
+        "stash",
+        "checkout -b gh-pages",
+        "add .",
+        "commit -a -m Initial commit",
+        "remote add origin https://github.com/alice/repo1.git",
+        "push -u origin gh-pages"
+      ]
+    }
+  ],
+  "failures": []
+}
