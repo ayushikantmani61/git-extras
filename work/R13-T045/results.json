@@ -6,7 +6,7 @@
     "python": "3.9.6"
   },
   "bats": {
-    "command": "bats --tap /Users/ayushikantmani/git-extras-fresh/tests/git-gh-pages.bats",
+    "command": "bats --tap tests/git-gh-pages.bats",
     "exit_status": 0,
     "passed": [
       "ok 1 creates gh-pages with index.html, stashes local changes and pushes",
@@ -111,5 +111,16 @@
       ]
     }
   ],
+  "integrity": {
+    "command": "./check_integrity.sh gh-pages",
+    "exit_status": 0,
+    "stdout": "All done",
+    "stderr": ""
+  },
+  "checkstyle": {
+    "command": "python3 ./scripts/checkstyle.py bin/git-gh-pages tests/git-gh-pages.bats",
+    "exit_status": 0,
+    "stdout": "\u001b[4mTOTAL ISSUES\u001b[0m\n\u001b[95mno-pwd-capture\u001b[0m: 0\n\u001b[95mno-test-double-equals\u001b[0m: 0\n\u001b[95mno-function-keyword\u001b[0m: 0\n\u001b[95mno-verbose-redirection\u001b[0m: 0\nGRAND TOTAL: 0\n\u001b[1m\u001b[93mNOTE:\u001b[0m Run \"./scripts/checkstyle.py --fix\" to automatically fix all issues (may need to run multiple times)"
+  },
   "failures": []
 }

@@ -55,7 +55,7 @@ bats = subprocess.run(["bats", "--tap", str(BATS_FILE)], capture_output=True, te
 ok_lines = [l for l in bats.stdout.splitlines() if l.startswith("ok ")]
 bad_lines = [l for l in bats.stdout.splitlines() if l.startswith("not ok ")]
 results["bats"] = {
-    "command": f"bats --tap {BATS_FILE}",
+    "command": f"bats --tap {BATS_FILE.relative_to(ROOT)}",
     "exit_status": bats.returncode,
     "passed": ok_lines,
     "failed": bad_lines,
@@ -64,6 +64,28 @@ print(f"bats: exit={bats.returncode} passed={len(ok_lines)} failed={len(bad_line
 check("bats exits 0", bats.returncode == 0, bats.stdout[-500:])
 check(f"at least {MIN_BATS_TESTS} bats tests ran (zero-case run rejected)", len(ok_lines) >= MIN_BATS_TESTS)
 check("no bats test failed", not bad_lines, "; ".join(bad_lines))
+
+integrity = subprocess.run(["./check_integrity.sh", "gh-pages"], cwd=ROOT, capture_output=True, text=True)
+results["integrity"] = {
+    "command": "./check_integrity.sh gh-pages",
+    "exit_status": integrity.returncode,
+    "stdout": integrity.stdout.strip(),
+    "stderr": integrity.stderr.strip(),
+}
+check("check_integrity.sh gh-pages passes", integrity.returncode == 0, integrity.stderr.strip())
+
+checkstyle = subprocess.run(
+    ["python3", "./scripts/checkstyle.py", "bin/git-gh-pages", "tests/git-gh-pages.bats"],
+    cwd=ROOT,
+    capture_output=True,
+    text=True,
+)
+results["checkstyle"] = {
+    "command": "python3 ./scripts/checkstyle.py bin/git-gh-pages tests/git-gh-pages.bats",
+    "exit_status": checkstyle.returncode,
+    "stdout": checkstyle.stdout.strip(),
+}
+check("checkstyle passes on git-gh-pages files", checkstyle.returncode == 0, checkstyle.stdout.strip())
 
 STUB = '#!/bin/sh\nprintf \'%s\\n\' "$*" >> "$STUB_LOG"\n[ "$1" = "${STUB_FAIL_ON:-}" ] && exit 1\nexit 0\n'
 
