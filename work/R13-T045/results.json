@@ -9,10 +9,10 @@
     "command": "bats --tap /Users/ayushikantmani/git-extras-fresh/tests/git-gh-pages.bats",
     "exit_status": 0,
     "passed": [
-      "ok 1 gh-pages: success runs the git steps in order and creates index.html",
-      "ok 2 gh-pages: stops and never pushes when git checkout fails",
-      "ok 3 gh-pages: fails with command-not-found when git is missing from PATH",
-      "ok 4 gh-pages: positional arguments are ignored, names come from the prompts"
+      "ok 1 creates gh-pages with index.html, stashes local changes and pushes",
+      "ok 2 stops before pushing when the gh-pages branch already exists",
+      "ok 3 exits with 127 and a clear message when git is not on PATH",
+      "ok 4 ignores positional arguments; names come from the prompts"
     ],
     "failed": []
   },

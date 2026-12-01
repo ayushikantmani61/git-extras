@@ -15,8 +15,8 @@ git-gh-pages(1) -- Create the GitHub Pages branch
   https://github.com/USERNAME/REPOSITORY.git, and push gh-pages to it. If any step
   fails, the remaining steps are skipped. Your stashed changes stay in the stash.
 
-  Positional arguments are ignored; the names always come from the prompts. The
-  command requires git to be available on PATH.
+  Positional arguments are ignored; the names always come from the prompts. If git cannot be found on PATH, the command prints an error and exits with
+  status 127 before asking any questions.
 
 ## EXAMPLES
 
